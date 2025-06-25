@@ -8,3 +8,4 @@ text/
 *.model
 *.pt
 *.cache
+*.csv

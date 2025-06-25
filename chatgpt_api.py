@@ -1,8 +1,5 @@
 from openai import OpenAI
-from transformers import (
-    pipeline, AutoProcessor, AutoModelForSpeechSeq2Seq,
-    AutoTokenizer, AutoModelForSequenceClassification, TextClassificationPipeline
-)
+from transformers import pipeline
 import librosa
 
 api_key = "REDACTED_OPENAI_KEY"
@@ -20,18 +17,7 @@ conversation_history = [
 ]
 
 def get_text(file_path, unique_id):
-    asr_model_id = "openai/whisper-base"
-    asr_model = AutoModelForSpeechSeq2Seq.from_pretrained(asr_model_id, cache_dir="./models/whisper-base")
-    processor = AutoProcessor.from_pretrained(asr_model_id, cache_dir="./models/whisper-base")
-    processor.tokenizer.pad_token_id = processor.tokenizer.eos_token_id
-
-    asr = pipeline(
-        "automatic-speech-recognition",
-        model=asr_model,
-        tokenizer=processor.tokenizer,
-        feature_extractor=processor.feature_extractor,
-        device=-1  # CPU
-    )
+    asr = pipeline(task="automatic-speech-recognition", model="openai/whisper-base")
     audio, sr = librosa.load(file_path, sr=16000)
 
     result = asr(audio)
@@ -55,6 +41,3 @@ def get_answer(file_path = "audio/first.wav", unique_id = "123"):
     answer = completion.choices[0].message.content
     print(answer)
     return answer
-
-if __name__ == "__main__":
-    get_text("./audio/test.mp3", "123")

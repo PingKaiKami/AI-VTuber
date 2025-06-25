@@ -6,11 +6,13 @@ export default defineConfig((env: ConfigEnv): UserConfig => {
   let common: UserConfig = {
     server: {
       port: 5000,
-      https: {
-        key: fs.readFileSync('ssl/key.pem'),
-        cert: fs.readFileSync('ssl/cert.pem'),
-      },
       host: true,
+      ...(env.command === 'serve' && {
+        https: {
+          key: fs.readFileSync('ssl/key.pem'),
+          cert: fs.readFileSync('ssl/cert.pem'),
+        }
+      })
     },
     root: './',
     base: '/',

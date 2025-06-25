@@ -89,7 +89,6 @@ def serve_audio(filename):
 @app.route('/text', methods=['POST'])
 def upload_text():
     text = request.form.get('text')
-    print("收到 POST /text 請求")
     if not text:
         return {'success': False, 'error': 'No text provided'}, 400
 

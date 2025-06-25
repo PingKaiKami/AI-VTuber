@@ -48,7 +48,12 @@ def broadcast_news(idx, unique_id):
         return
 
 def broadcast_custom(file_path, unique_id):
-    transformer_ch.split_text_and_emotion(file_path, "output", 2, unique_id)
+    lang = translation.translate_file(file_path)
+    if lang in ['zh-cn', 'zh-tw']:
+        transformer_ch.split_text_and_emotion(file_path, "output", 2, unique_id)
+    else:
+        transformer.split_and_emotion_analysis(file_path, "output", unique_id)
+        
     tts.tts_process(f"./text/output_{unique_id}.json", unique_id)
 
 

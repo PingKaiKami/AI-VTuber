@@ -59,7 +59,7 @@ def split_text_and_emotion(input_path, output_name, n, unique_id = None):
         output.append({
             "seq": i,
             "sentence": seg,
-            "score": emo
+            "exp": emo
         })
 
     if unique_id:

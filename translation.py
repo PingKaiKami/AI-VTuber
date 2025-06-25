@@ -32,4 +32,4 @@ def translate_file(input_path):
 
 if __name__ == "__main__":
     lang = translate_file('example.txt')
-    process_text("Bonjour")
+    # process_text("Bonjour")

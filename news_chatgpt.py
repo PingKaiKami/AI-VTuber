@@ -6,7 +6,7 @@ client = OpenAI(api_key = api_key)
 def get_answer(file_path):
     messages = [
         {"role": "system",
-         "content": "你是一位新聞編輯，請將我提供的內容濃縮成大約 30 秒到 1 分鐘的摘要，用**繁體中文**回答。"},
+         "content": "你是一位新聞編輯，請將我提供的內容濃縮成大約 20 秒的摘要，用**繁體中文**回答。"},
     ]
     with open(file_path, "r", encoding="utf-8") as f:
         user_input = f.read()

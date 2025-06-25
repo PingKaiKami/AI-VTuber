@@ -1,0 +1,27 @@
+[
+  {
+    "seq": 0,
+    "sentence": "Have you ever had this happen?",
+    "exp": "surprise"
+  },
+  {
+    "seq": 1,
+    "sentence": "Sometimes a hard-boiled egg peels like a dream, but other times the white sticks to the shell no matter what you do—leaving the egg a total mess and you totally frustrated!",
+    "exp": "anger"
+  },
+  {
+    "seq": 2,
+    "sentence": "Here’s the cool little science behind it:\nThe secret is freshness.\nBelieve it or not, the fresher the egg, the harder it is to peel.\nWhy?",
+    "exp": "neutral"
+  },
+  {
+    "seq": 3,
+    "sentence": "In a very fresh egg, the egg-white proteins cling tightly to the inner membrane of the shell. So when you peel it, the white stays stuck and comes off in chunks—enough to make you want to cry.\nLet the egg sit in the fridge for a few days, though, and its pH gradually rises. The bond between the white and the shell weakens, and peeling becomes super easy.\nOne more tip: as soon as the eggs finish cooking, plunge them into ice water. The rapid chill also helps separate the white from the shell, making peeling even simpler.\nSo next time you want perfectly peelable hard-boiled eggs, use eggs that have “rested” a few days, then ice-bath them right after cooking. Success guaranteed!",
+    "exp": "neutral"
+  },
+  {
+    "seq": 4,
+    "sentence": "Everyday life is full of little bits of science like this. Want to learn another fun fact?",
+    "exp": "neutral"
+  }
+]

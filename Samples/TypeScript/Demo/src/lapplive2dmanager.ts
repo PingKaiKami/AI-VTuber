@@ -115,13 +115,13 @@ export class LAppLive2DManager {
 
   public async play_multiple_audio_sequential(id: string, model:LAppModel) {
     this.reset = false;
-    let len = await this.loadLength(`../asset/exp_data/${id}.json`)
+    let len = await this.loadLength(`/asset/exp_data/${id}.json`)
     for(let i = 0 ; i < len ; i++){
       if (this.reset) break;
-      const audio_fileUrl = `../asset/audio/output_${id}_${i}.wav`;
+      const audio_fileUrl = `/asset/audio/output_${id}_${i}.wav`;
 
-      await this.loadAndPlaySubtitles(`../asset/exp_data/${id}.json`, i)
-      await this.changeExpression(`../asset/exp_data/${id}.json`, i, model);
+      await this.loadAndPlaySubtitles(`/asset/exp_data/${id}.json`, i)
+      await this.changeExpression(`/asset/exp_data/${id}.json`, i, model);
 
       const success = await this.playAudio(audio_fileUrl, model);
       if (!success) {

@@ -1,0 +1,10 @@
+__pycache__/
+audio/
+text/
+*.wav
+*.webm
+*.json
+*.mp3
+*.model
+*.pt
+*.cache

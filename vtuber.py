@@ -53,7 +53,7 @@ def broadcast_custom(file_path, unique_id):
         transformer_ch.split_text_and_emotion(file_path, "output", 2, unique_id)
     else:
         transformer.split_and_emotion_analysis(file_path, "output", unique_id)
-        
+
     tts.tts_process(f"./text/output_{unique_id}.json", unique_id)
 
 
@@ -69,5 +69,5 @@ def broadcast(input_name = "input", output_name = "output"):
 
 if __name__ == "__main__":
     reply_history = []
-    broadcast("intro", "intro")
+    broadcast_custom("./temp.txt", "123")
     #broadcast_news(1, "123")

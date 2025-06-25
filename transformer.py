@@ -3,7 +3,10 @@ nltk.download('punkt')
 nltk.download('stopwords')
 from nltk.tokenize import TextTilingTokenizer
 import json
-from transformers import pipeline
+from transformers import (
+    pipeline, AutoProcessor, AutoModelForSpeechSeq2Seq,
+    AutoTokenizer, AutoModelForSequenceClassification, TextClassificationPipeline
+)
 import csv
 import os
 import datetime
@@ -11,7 +14,18 @@ from collections import defaultdict
 import re
 
 def emotion(text):
-    emotion_classifier = pipeline("text-classification", model="j-hartmann/emotion-english-distilroberta-base", return_all_scores=True)
+    emo_model_id = "j-hartmann/emotion-english-distilroberta-base"
+    emo_model = AutoModelForSequenceClassification.from_pretrained(emo_model_id, cache_dir="./models/emotion-model")
+    tokenizer = AutoTokenizer.from_pretrained(emo_model_id, cache_dir="./models/emotion-model")
+
+    emotion_classifier = TextClassificationPipeline(
+        model=emo_model,
+        tokenizer=tokenizer,
+        return_all_scores=True,
+        function_to_apply="softmax"
+    )
+
+    # emotion_classifier = pipeline("text-classification", model="j-hartmann/emotion-english-distilroberta-base", return_all_scores=True)
     emotions = emotion_classifier(text)[0]
     emotions_sorted = sorted(emotions, key=lambda x: x["score"], reverse=True)
     all_labels = sorted([emo["label"] for emo in emotions_sorted])
@@ -104,4 +118,4 @@ def split_and_emotion_analysis(input_path, output_name, unique_id = None):
     # print(f"\n已輸出到 {output_json}！")
 
 if __name__ == "__main__":
-    split_and_emotion_analysis("input3.txt", "split_en_emotion")
+    split_and_emotion_analysis("input.txt", "split_en_emotion")

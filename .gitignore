@@ -1,6 +1,8 @@
 __pycache__/
 audio/
 text/
+input_data/
+output_data/
 *.wav
 *.webm
 *.json
@@ -8,4 +10,4 @@ text/
 *.model
 *.pt
 *.cache
-*.csv
+history.csv

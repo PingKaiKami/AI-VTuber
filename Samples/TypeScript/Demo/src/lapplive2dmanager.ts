@@ -136,6 +136,7 @@ export class LAppLive2DManager {
     let len = await this.loadLength(`https://aivtuber-production.up.railway.app/text/output_${id}.json`)
     for(let i = 0 ; i < len ; i++){
       if (this.reset) break;
+      console.log(`print ${i} times`);
       const audio_fileUrl = `https://aivtuber-production.up.railway.app/audio/output_${id}_${i}.wav`;
 
       await this.loadAndPlaySubtitles(`https://aivtuber-production.up.railway.app/text/output_${id}.json`, i)
@@ -211,19 +212,20 @@ export class LAppLive2DManager {
           console.log("Emotion : surprise");
           break;
         case "disgust":
-          console.log("Emotion : disgust");
           exp_id = 8;
+          console.log("Emotion : disgust");
           break;
         case "fear":
-          console.log("Emotion : fear");
           exp_id = 8;
+          console.log("Emotion : fear");
           break;
         case "sadness":
-          exp_id = 8
+          exp_id = 8;
           console.log("Emotion : sadness");
           break;
         default:
           exp_id = 0;
+          console.log(`Emotion : ${expName}`);
           break;
       }
 

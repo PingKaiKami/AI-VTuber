@@ -62,7 +62,7 @@ soxr==0.5.0.post1
 sympy==1.14.0
 threadpoolctl==3.6.0
 tokenizers==0.21.2
-torch==2.7.1
+torch==2.6.0
 tqdm==4.67.1
 transformers[torch]==4.52.4
 typing-inspection==0.4.1

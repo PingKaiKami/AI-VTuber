@@ -299,7 +299,7 @@ export class LAppDelegate {
         setMode(mode);
       });
     });
-      // 使用者送出自製文本時
+    // 使用者送出自製文本時
     submitButton.addEventListener("click", () => {
       const userText = customTextInput.value.trim();
       if (userText) {

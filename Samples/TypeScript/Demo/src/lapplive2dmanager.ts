@@ -196,21 +196,31 @@ export class LAppLive2DManager {
       switch(expName){
         case "joy":
           exp_id = happyMotion[Math.floor(Math.random() * happyMotion.length)];
-          console.log("joy 表情隨機值:", exp_id);
+          console.log("Emotion : joy");
           break;
         case "anger":
           exp_id = 7;
+          console.log("Emotion : anger");
           break;
         case "neutral":
           exp_id = neutralMotion[Math.floor(Math.random() * happyMotion.length)];
+          console.log("Emotion : neutral");
           break;
         case "surprise":
           exp_id = 5;
+          console.log("Emotion : surprise");
           break;
         case "disgust":
+          console.log("Emotion : disgust");
+          exp_id = 8;
+          break;
         case "fear":
+          console.log("Emotion : fear");
+          exp_id = 8;
+          break;
         case "sadness":
           exp_id = 8
+          console.log("Emotion : sadness");
           break;
         default:
           exp_id = 0;
@@ -285,12 +295,19 @@ export class LAppLive2DManager {
         LAppPal.printMessage(`[APP]hit area: [${LAppDefine.HitAreaNameBody}]`);
       }
       // Kami Fix
-      model.startRandomMotion(
-        LAppDefine.MotionGroupTapBody,
+      model.startMotion(
+        LAppDefine.MotionGroupIdle,
+        5,
         LAppDefine.PriorityNormal,
         this.finishedMotion,
         this.beganMotion
       );
+      // model.startRandomMotion(
+      //   LAppDefine.MotionGroupTapBody,
+      //   LAppDefine.PriorityNormal,
+      //   this.finishedMotion,
+      //   this.beganMotion
+      // );
     }
   }
 

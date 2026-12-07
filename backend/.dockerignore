@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.wav
+*.webm
+*.mp4
+*.mp3
+audio/
+text/
+input_data/
+output_data/
+history.csv
+transformers_cache/
+.cache/

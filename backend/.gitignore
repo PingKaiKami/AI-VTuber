@@ -1,0 +1,13 @@
+__pycache__/
+audio/
+text/
+input_data/
+output_data/
+*.wav
+*.webm
+*.json
+*.mp3
+*.model
+*.pt
+*.cache
+history.csv

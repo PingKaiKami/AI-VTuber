@@ -1,0 +1,14 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "typescript",
+			"tsconfig": "/c:/Users/User/Downloads/CubismSdkForWeb-5-r.4/CubismSdkForWeb-5-r.4/Samples/TypeScript/Demo/tsconfig.json",
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build",
+			"label": "tsc: build - /c:/Users/User/Downloads/CubismSdkForWeb-5-r.4/CubismSdkForWeb-5-r.4/Samples/TypeScript/Demo/tsconfig.json"
+		}
+	]
+}

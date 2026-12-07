@@ -1,8 +1,9 @@
+import os
 from openai import OpenAI
 from transformers import pipeline
 import librosa
 
-api_key = "REDACTED_OPENAI_KEY"
+api_key = os.environ["OPENAI_API_KEY"]
 client = OpenAI(api_key = api_key)
 
 conversation_history = [

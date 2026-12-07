@@ -33,7 +33,7 @@ def tts_play(input = "Hi there! How are you doing today?",
   if debug:
     return
   client = ElevenLabs(
-    api_key='REDACTED_ELEVENLABS_KEY',
+    api_key=os.environ["ELEVENLABS_API_KEY"],
   )
   previous_text = " ".join(previous_sentences)
 

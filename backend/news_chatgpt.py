@@ -1,6 +1,7 @@
+import os
 from openai import OpenAI
 
-api_key = "REDACTED_OPENAI_KEY"
+api_key = os.environ["OPENAI_API_KEY"]
 client = OpenAI(api_key = api_key)
 
 def get_answer(file_path):
